@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación de Boda Premium</title>
+  <meta name="description" content="Invitación digital de boda premium, elegante y completamente personalizable." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!--
+    ==========================================================
+    ESTRUCTURA EXACTA DEL PROYECTO
+    ==========================================================
+    /boda-template/
+    ├── index.html
+    ├── style.css
+    ├── script.js
+    ├── config.js
+    ├── assets/
+    ├── img/
+    └── music/
+
+    IMPORTANTE:
+    - Coloca la imagen principal del hero en /assets/hero.jpg
+    - Coloca imágenes auxiliares de secciones premium en /assets/
+    - Coloca imágenes de galería en /img/
+    - Coloca la música en /music/song.mp3
+    - Todas las rutas se pueden cambiar fácilmente desde config.js
+  -->
+
+  <div class="intro-screen" id="introScreen" aria-hidden="false">
+    <div class="intro-card glass-card">
+      <span class="intro-seal">Invitación especial</span>
+      <p class="intro-overline" id="introOverline">Nos casamos</p>
+      <h1 class="intro-title" id="introNames">Andrea & Daniel</h1>
+      <p class="intro-date" id="introDate">18 • Octubre • 2026</p>
+      <p class="intro-copy" id="introMessage">Con mucha alegría queremos compartir contigo este día inolvidable.</p>
+      <button class="btn btn-primary btn-xl" id="openInvitationBtn" type="button">Ver invitación</button>
+    </div>
+  </div>
+
+  <button class="music-toggle" id="musicToggle" aria-label="Reproducir o pausar música">
+    <span id="musicIcon">▶</span>
+  </button>
+
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <main class="site-wrapper hidden" id="siteWrapper">
+    <section class="hero" id="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-ornament hero-ornament-top"></div>
+      <div class="container hero-content">
+        <p class="hero-kicker reveal" id="heroKicker">Con la bendición de Dios y de nuestras familias</p>
+        <div class="hero-monogram reveal" id="heroMonogram">A & D</div>
+        <h1 class="hero-title reveal" id="heroNames">Andrea & Daniel</h1>
+        <p class="hero-subtitle reveal" id="heroPhrase">Queremos compartir contigo el día más especial de nuestras vidas.</p>
+        <div class="hero-date-pill reveal">
+          <span id="heroReadableDate">Sábado 18 de octubre de 2026</span>
+        </div>
+        <div class="hero-actions reveal">
+          <a href="#countdown" class="btn btn-outline">Ver detalles</a>
+          <a href="#event" class="btn btn-soft">Confirmar asistencia</a>
+        </div>
+      </div>
+      <div class="hero-scroll-indicator reveal">
+        <span></span>
+      </div>
+    </section>
+
+    <section class="section section-light" id="countdown">
+      <div class="container centered narrow">
+        <p class="section-kicker reveal">Faltan</p>
+        <h2 class="section-title reveal">Para celebrar juntos</h2>
+        <p class="section-text reveal" id="countdownMessage">Cada día nos acerca más a este momento tan esperado.</p>
+        <div class="countdown-grid reveal" id="countdownGrid">
+          <div class="countdown-item"><span id="days">00</span><small>Días</small></div>
+          <div class="countdown-item"><span id="hours">00</span><small>Horas</small></div>
+          <div class="countdown-item"><span id="minutes">00</span><small>Minutos</small></div>
+          <div class="countdown-item"><span id="seconds">00</span><small>Segundos</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="storySection">
+      <div class="container section-grid section-grid-story">
+        <div class="story-copy reveal">
+          <p class="section-kicker" id="storyKicker">Nuestra historia</p>
+          <h2 class="section-title left" id="storyTitle">Un nuevo capítulo comienza</h2>
+          <p class="section-text left" id="storyText">Después de tantos momentos compartidos, queremos celebrar el amor, la complicidad y la alegría de comenzar una nueva etapa juntos.</p>
+        </div>
+        <div class="story-image-card reveal">
+          <img id="storyImage" src="assets/story.jpg" alt="Fotografía de la pareja" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="event">
+      <div class="container">
+        <div class="section-header centered narrow">
+          <p class="section-kicker reveal">Detalles del evento</p>
+          <h2 class="section-title reveal">Ceremonia y recepción</h2>
+          <p class="section-text reveal" id="eventIntroText">Nos encantará contar con tu presencia en esta celebración tan especial.</p>
+        </div>
+        <div class="event-grid" id="eventCards"></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="timelineSection">
+      <div class="container narrow">
+        <div class="section-header centered">
+          <p class="section-kicker reveal">Agenda del día</p>
+          <h2 class="section-title reveal">Itinerario</h2>
+        </div>
+        <div class="timeline reveal" id="timelineContainer"></div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="dressCodeSection">
+      <div class="container section-grid section-grid-dress">
+        <div class="dress-code-card reveal glass-card">
+          <p class="section-kicker" id="dressCodeKicker">Dress code</p>
+          <h2 class="section-title left" id="dressCodeTitle">Código de vestimenta</h2>
+          <p class="section-text left" id="dressCodeText">Formal elegante</p>
+          <div class="dress-swatches" id="dressSwatches"></div>
+          <p class="dress-note" id="dressCodeNote">Agradecemos evitar tonos similares al blanco.</p>
+        </div>
+        <div class="dress-image-card reveal">
+          <img id="dressCodeImage" src="assets/dresscode.jpg" alt="Inspiración de código de vestimenta" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="gallerySection">
+      <div class="container centered">
+        <p class="section-kicker reveal">Nuestros momentos</p>
+        <h2 class="section-title reveal">Galería</h2>
+        <p class="section-text reveal" id="galleryIntroText">Un vistazo a los recuerdos que han marcado nuestra historia.</p>
+        <div class="gallery-grid reveal" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="giftsSection">
+      <div class="container">
+        <div class="section-header centered narrow">
+          <p class="section-kicker reveal">Mesa de regalos</p>
+          <h2 class="section-title reveal">Tu presencia es nuestro mejor regalo</h2>
+          <p class="section-text reveal" id="giftsIntroText">Si deseas hacernos un obsequio, aquí encontrarás algunas opciones.</p>
+        </div>
+        <div class="gift-grid" id="giftGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="familySection">
+      <div class="container">
+        <div class="section-header centered narrow">
+          <p class="section-kicker reveal">Con cariño</p>
+          <h2 class="section-title reveal">Padres y padrinos</h2>
+        </div>
+        <div class="family-grid" id="familyGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="rsvpSection">
+      <div class="container narrow centered">
+        <p class="section-kicker reveal">Confirma tu asistencia</p>
+        <h2 class="section-title reveal">RSVP</h2>
+        <p class="section-text reveal" id="rsvpText">Esta plantilla está preparada para integrar en el futuro un formulario RSVP conectado a WhatsApp, Google Sheets o backend propio.</p>
+        <div class="rsvp-actions reveal">
+          <a class="btn btn-primary" id="primaryWhatsappButton" href="#" target="_blank" rel="noopener noreferrer">Confirmar por WhatsApp</a>
+          <a class="btn btn-secondary" id="secondaryMapsButton" href="#" target="_blank" rel="noopener noreferrer">Ver ubicación</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container centered narrow">
+        <p class="footer-monogram" id="footerMonogram">A & D</p>
+        <p class="footer-names" id="footerNames">Andrea & Daniel</p>
+        <p class="footer-text" id="footerText">Gracias por acompañarnos en este momento tan importante.</p>
+      </div>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar galería">×</button>
+    <img id="lightboxImage" src="" alt="Vista ampliada de galería" />
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
